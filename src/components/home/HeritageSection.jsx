@@ -1,7 +1,5 @@
 import { useRevealAnimation } from "../../hooks/useRevealAnimation";
 
-const HERITAGE_IMG = "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2000&auto=format&fit=crop";
-
 export default function HeritageSection() {
   const containerRef = useRevealAnimation();
 
@@ -29,19 +27,22 @@ export default function HeritageSection() {
             </div>
           </div>
 
-          {/* Image column */}
+          {/* Video column — replaces the static image */}
           <div
             className="col-span-12 md:col-span-7 reveal-up"
-            style={{ transitionDelay: "200ms" }}
+            style={{ transitionDelay: "150ms" }}
           >
             <div className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-video bg-surface-container overflow-hidden z-0 rounded-sm shadow-md">
-              <img
-                src={HERITAGE_IMG}
-                alt="Anjum's Salon Heritage"
+              <video
+                src="/heritage.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
                 className="w-full h-full object-cover heritage-img"
-                loading="lazy"
               />
-              {/* Overlay card */}
+              {/* Overlay card — preserved exactly from original */}
               <div className="absolute inset-0 flex items-center justify-center p-4">
                 <div className="p-6 sm:p-8 bg-warm-ivory/95 border border-champagne-gold/30 max-w-xs text-center shadow-xl backdrop-blur-sm">
                   <p className="font-label-caps text-label-caps uppercase tracking-widest text-primary font-semibold">

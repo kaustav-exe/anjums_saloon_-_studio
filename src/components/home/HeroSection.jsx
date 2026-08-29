@@ -1,41 +1,54 @@
 import { Link } from "react-router-dom";
 import { useRevealAnimation } from "../../hooks/useRevealAnimation";
 
+// Poster frames — dark gradient so the hero looks intentional instantly
+// while the video is still loading. Generated as inline SVG data URIs.
+const POSTER_DESKTOP = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23151412'/%3E%3C/svg%3E";
+const POSTER_MOBILE  = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23151412'/%3E%3C/svg%3E";
+
 export default function HeroSection() {
   const containerRef = useRevealAnimation();
 
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[95vh] md:min-h-screen flex items-end md:items-center overflow-hidden bg-surface"
+      className="relative min-h-[95vh] md:min-h-screen flex items-end md:items-center overflow-hidden bg-deep-charcoal"
     >
       {/* Background Videos — Responsive: mobile & desktop */}
       <div className="absolute inset-0 z-0">
-        {/* Desktop Video (hidden on mobile) */}
+        {/*
+          Desktop Video — hidden on mobile via CSS.
+          preload="none" prevents download on mobile.
+          poster shows the dark bg instantly so hero is never blank.
+        */}
         <video
           src="/saloon_background_desktop.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster={POSTER_DESKTOP}
           className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Mobile Video (hidden on desktop) */}
+        {/*
+          Mobile Video — hidden on desktop via CSS.
+          preload="none" prevents download on desktop.
+        */}
         <video
           src="/saloon_background_mobile.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster={POSTER_MOBILE}
           className="block md:hidden absolute inset-0 w-full h-full object-cover object-[center_20%]"
         />
 
-        {/* Gradient overlays — different treatment for mobile vs desktop */}
-        {/* Mobile: strong bottom-to-top dark gradient for legible text */}
+        {/* Mobile gradient overlay */}
         <div className="md:hidden absolute inset-0 bg-gradient-to-t from-deep-charcoal/95 via-deep-charcoal/60 to-deep-charcoal/20" />
-        {/* Desktop: side gradient so text column has warm-ivory bg, right stays cinematic */}
+        {/* Desktop gradient overlay */}
         <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-warm-ivory/98 via-warm-ivory/60 to-transparent" />
       </div>
 
@@ -67,7 +80,7 @@ export default function HeroSection() {
 
           <p
             className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-warm-ivory/90 md:text-on-surface-variant max-w-md mb-8 md:mb-12 reveal-up leading-relaxed"
-            style={{ transitionDelay: "200ms" }}
+            style={{ transitionDelay: "100ms" }}
           >
             An editorial approach to personal aesthetics. Where quiet luxury meets meticulous
             craftsmanship in the heart of Kolkata.
@@ -75,7 +88,7 @@ export default function HeroSection() {
 
           <div
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-8 reveal-up"
-            style={{ transitionDelay: "300ms" }}
+            style={{ transitionDelay: "200ms" }}
           >
             <Link
               to="/book-appointment"

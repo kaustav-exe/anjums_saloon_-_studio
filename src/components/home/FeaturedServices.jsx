@@ -37,7 +37,7 @@ export default function FeaturedServices() {
               key={card.id}
               onClick={() => navigate(`/services/${card.slug}`)}
               className="group relative h-[480px] sm:h-[540px] md:h-[600px] lg:h-[640px] w-[84vw] sm:w-[320px] md:w-auto flex-shrink-0 md:flex-shrink snap-center rounded-sm overflow-hidden shadow-xl flex flex-col justify-between p-6 sm:p-8 md:p-10 reveal-up border border-warm-ivory/10 cursor-pointer transition-all duration-500 hover:shadow-2xl"
-              style={{ transitionDelay: `${150 * (index + 1)}ms` }}
+              style={{ transitionDelay: `${80 * (index + 1)}ms` }}
             >
               {/* Full-bleed background video / high-res photo fallback */}
               <video

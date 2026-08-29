@@ -39,9 +39,9 @@
   ======================== */
   .reveal-up {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1),
-                transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .reveal-up.is-visible {
@@ -316,4 +316,61 @@
   /* Hide scrollbar utility */
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ========================
+     Boot Loader Animations
+  ======================== */
+
+  /* Mask-up: ANJUM'S slides up from clip mask */
+  @keyframes bootMaskUp {
+    0%   { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0);    opacity: 1; }
+  }
+  .boot-mask-up {
+    animation: bootMaskUp 1.1s cubic-bezier(0.19, 1, 0.22, 1) 0.2s both;
+  }
+
+  /* Glow pulse on ANJUM'S text */
+  @keyframes bootGlow {
+    0%   { text-shadow: 0 0 0px  rgba(253,248,247,0); }
+    100% { text-shadow: 0 0 28px rgba(253,248,247,0.25); }
+  }
+  .boot-glow {
+    animation: bootMaskUp 1.1s cubic-bezier(0.19, 1, 0.22, 1) 0.2s both,
+               bootGlow   2.5s ease-in-out 1.2s infinite alternate;
+  }
+
+  /* Fade-in for EST. 2014 and SALON & STUDIO labels */
+  @keyframes bootFadeIn {
+    0%   { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .boot-fade-in { opacity: 0; }
+  .boot-delay-0 { animation: bootFadeIn 0.9s ease-out 0.1s forwards; }
+  .boot-delay-1 { animation: bootFadeIn 0.9s ease-out 1.3s forwards; }
+
+  /* Progress bar sweeping left→right */
+  @keyframes bootProgress {
+    0%   { width: 0%;    opacity: 0; }
+    8%   { opacity: 1; }
+    100% { width: 100%;  opacity: 0.8; }
+  }
+  .boot-progress {
+    animation: bootProgress 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+  }
+
+  /* Full scene fade-out overlay */
+  @keyframes bootFadeOut {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  .boot-fade-out {
+    animation: bootFadeOut 0.8s ease-in 2.4s forwards;
+    opacity: 0;
+  }
+
+  /* Prevent boot-loader from flashing after unmount */
+  #boot-loader[data-exiting] {
+    pointer-events: none;
+  }
 }
