@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjum's Salon & Studio — Footer</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #ffffff;
+      padding: 48px 24px;
+      font-family: 'DM Sans', sans-serif;
+      color: #2d3148;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .footer-section {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-wrapper {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* ── LEFT CARD (Video Background) ── */
+    .footer-left {
+      position: relative;
+      min-height: 340px;
+      border-radius: 28px;
+      padding: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(21, 76, 189, 0.25);
+      background: #1e4fc0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-left-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-qr-container {
+      margin: 20px 0;
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 16px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ef4444;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    .qr-img-box {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .qr-img-box img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-subtext {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .footer-social-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 16px;
+    }
+
+    .footer-contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #0e1014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .social-icon:hover {
+      background: #b79a6a;
+      transform: translateY(-2px);
+    }
+
+    .social-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* ── RIGHT CARD ── */
+    .footer-right {
+      background: #f0f1f5;
+      border-radius: 28px;
+      padding: 40px;
+      overflow: visible;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .footer-lucky-graphic {
+      position: absolute;
+      top: -36px;
+      right: 40px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .lucky-cube {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      transform: rotate(-10deg);
+      background: linear-gradient(135deg, #d4af37 0%, #b79a6a 55%, #151412 100%);
+      box-shadow: 
+        inset 3px 3px 8px rgba(255, 255, 255, 0.35),
+        inset -3px -3px 12px rgba(0, 0, 0, 0.18),
+        8px 14px 28px rgba(183, 154, 106, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lucky-cube-mark {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+      transform: rotate(10deg);
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+      line-height: 1;
+    }
+
+    .lucky-text-row {
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      align-items: center;
+      transform: rotate(-4deg);
+      margin-top: 4px;
+    }
+
+    .lucky-arrow {
+      width: 22px;
+      height: 22px;
+      color: #9ca3af;
+    }
+
+    .lucky-arrow svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .lucky-text {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      font-weight: 600;
+      color: #9ca3af;
+      white-space: nowrap;
+    }
+
+    .footer-right-top {
+      padding-top: 8px;
+    }
+
+    .footer-nav-cols {
+      display: flex;
+      flex-direction: row;
+      gap: 72px;
+    }
+
+    .footer-col-title {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 600;
+      font-style: italic;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 14px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: #b79a6a;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 48px;
+    }
+
+    .footer-copyright {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .footer-cta-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-cta-mini h4 {
+      font-size: 15px;
+      font-weight: 400;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+
+    .footer-cta-mini h4 strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .footer-subscribe-row {
+      display: flex;
+      flex-direction: row;
+      width: 310px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-subscribe-row input[type="email"] {
+      flex: 1;
+      padding: 11px 14px;
+      background: transparent;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      color: #111827;
+      outline: none;
+    }
+
+    .footer-subscribe-row input[type="email"]::placeholder {
+      color: #9ca3af;
+    }
+
+    .footer-subscribe-row button {
+      padding: 11px 22px;
+      background: #111214;
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .footer-subscribe-row button:hover {
+      background: #b79a6a;
+      transform: translateY(-1px);
+    }
+
+    .footer-watermark {
+      max-width: 1150px;
+      margin: -60px auto 0;
+      pointer-events: none;
+      user-select: none;
+      position: relative;
+      z-index: 0;
+      line-height: 0;
+    }
+
+    .footer-watermark svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .footer-watermark text {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      fill: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 860px) {
+      .footer-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .footer-left {
+        min-height: auto;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 24px 16px; }
+      .footer-right { padding: 24px; }
+      .footer-nav-cols { gap: 40px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .footer-subscribe-row { width: 100%; }
+      .footer-lucky-graphic { right: 12px; top: -28px; }
+      .lucky-cube { width: 72px; height: 72px; border-radius: 16px; }
+      .lucky-cube-mark { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="footer-section">
+    <div class="footer-wrapper">
+      
+      <!-- LEFT CARD: Video Background + Official QR Code -->
+      <div class="footer-left">
+        <video class="footer-left-video" autoplay muted loop playsinline preload="auto">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Official Brand Logo -->
+        <div class="footer-logo">
+          <svg viewBox="0 0 100 100" style="width:36px; height:36px;" fill="none">
+            <path d="M50 10 L88 90 H68 L50 48 L32 90 H12 L50 10 Z" fill="#FFFFFF" />
+            <path d="M18 78 L65 32 L58 24 L11 70 Z" fill="#D32F2F" />
+            <polygon points="50,32 63,65 37,65" fill="#151412" />
+          </svg>
+          <div style="display:flex; flex-direction:column;">
+            <span style="font-size:20px; font-weight:700; color:#fff; letter-spacing:0.04em; line-height:1;">ANJUM'S</span>
+            <span style="font-size:10px; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:0.35em; margin-top:3px;">salon &amp; studio</span>
+          </div>
+        </div>
+
+        <!-- Official QR Code Box -->
+        <div class="footer-qr-container">
+          <span class="qr-label">— Scan To Connect —</span>
+          <div class="qr-img-box">
+            <img src="/official-qr-code.png" alt="Official Anjum's Salon & Studio QR Code" />
+          </div>
+          <span class="qr-subtext">Scan with phone camera</span>
+        </div>
+
+        <!-- Official Contact & Social Handles -->
+        <div class="footer-social-row">
+          <div class="footer-contact-details">
+            <div class="footer-contact-item">
+              <strong style="color:#f87171;">@</strong>
+              <span>@anjumssalonstudio</span>
+            </div>
+            <div class="footer-contact-item">
+              <span style="color:#b79a6a;">📞</span>
+              <span>+91 9163667166 | 9330711041</span>
+            </div>
+          </div>
+
+          <div class="footer-social-icons">
+            <a href="https://instagram.com/anjumssalonstudio" target="_blank" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://wa.me/919163667166" target="_blank" class="social-icon" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.007 3.676 3.75-1.009zm11.233-6.368c-.288-.144-1.705-.842-1.968-.938-.263-.096-.455-.144-.647.144-.192.288-.744.938-.912 1.13-.168.192-.336.216-.624.072-.288-.144-1.219-.449-2.322-1.433-.859-.766-1.439-1.713-1.607-2.001-.168-.288-.018-.444.126-.587.13-.13.288-.336.432-.504.144-.168.192-.288.288-.48.096-.192.048-.36-.024-.504-.072-.144-.647-1.56-.887-2.136-.233-.56-.47-.484-.647-.492-.168-.008-.36-.01-.552-.01s-.504.072-.768.36c-.264.288-1.008.984-1.008 2.4 0 1.416 1.032 2.784 1.176 2.976.144.192 2.032 3.102 4.922 4.35.688.297 1.225.474 1.644.608.692.221 1.322.19 1.82.115.556-.083 1.705-.697 1.944-1.368.24-.672.24-1.248.168-1.368-.072-.12-.264-.192-.552-.336z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://youtube.com/@anjumssalonstudio" target="_blank" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: Light Gray -->
+      <div class="footer-right">
+        
+        <!-- Floating "Feeling lucky?" badge -->
+        <div class="footer-lucky-graphic">
+          <div class="lucky-cube">
+            <span class="lucky-cube-mark">A</span>
+          </div>
+          <div class="lucky-text-row">
+            <div class="lucky-arrow">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 20 C 6 14, 10 9, 18 5" />
+                <path d="M18 5 L 12 5" />
+                <path d="M18 5 L 18 11" />
+              </svg>
+            </div>
+            <span class="lucky-text">Feeling lucky?</span>
+          </div>
+        </div>
+
+        <!-- Top Nav Cols -->
+        <div class="footer-right-top">
+          <div class="footer-nav-cols">
+            <div class="footer-col">
+              <h3 class="footer-col-title">Services</h3>
+              <a href="#">Hair Architecture</a>
+              <a href="#">Aesthetic Refinement</a>
+              <a href="#">Nail Architecture</a>
+              <a href="#">Holistic Rituals</a>
+              <a href="#">Book Appointment</a>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-title">Studio</h3>
+              <a href="#">Our Story</a>
+              <a href="#">Gallery Reel</a>
+              <a href="#">Client Reviews</a>
+              <a href="#">Contact Concierge</a>
+              <a href="#">Terms &amp; Privacy</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="footer-bottom">
+          <div class="footer-cta-mini">
+            <h4>
+              Aesthetic moves fast.<br />
+              <strong>Stay ahead with Anjum's.</strong>
+            </h4>
+
+            <div class="footer-subscribe-row">
+              <input type="email" placeholder="Enter email address" aria-label="Enter email address" />
+              <button type="button">Subscribe</button>
+            </div>
+          </div>
+
+          <p class="footer-copyright">
+            &copy; 2025 Anjum's Salon &amp; Studio. All rights reserved.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Watermark -->
+    <div class="footer-watermark" aria-hidden="true">
+      <svg id="watermarkSvg" viewBox="62 95 876 175" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <text id="watermarkText" x="500" y="240" text-anchor="middle" font-size="320">Anjum's</text>
+      </svg>
+    </div>
+
+    <script>
+      function fitWatermark() {
+        const svg = document.getElementById('watermarkSvg');
+        const text = document.getElementById('watermarkText');
+        if (!svg || !text) return;
+        try {
+          const bbox = text.getBBox();
+          svg.setAttribute('viewBox', `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`);
+        } catch (e) {}
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitWatermark);
+      } else {
+        window.addEventListener('load', fitWatermark);
+      }
+      window.addEventListener('resize', fitWatermark);
+    </script>
+  </section>
+
+</body>
+</html>
